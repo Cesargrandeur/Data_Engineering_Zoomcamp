@@ -5,10 +5,23 @@
 
 
 import pandas as pd
+from sqlalchemy import create_engine
+from tqdm.auto import tqdm
 
 
 # In[2]:
+import click
 
+@click.command()
+@click.option('--pg-user', default='root', help='PostgreSQL user')
+@click.option('--pg-pass', default='root', help='PostgreSQL password')
+@click.option('--pg-host', default='localhost', help='PostgreSQL host')
+@click.option('--pg-port', default=5432, type=int, help='PostgreSQL port')
+@click.option('--pg-db', default='ny_taxi', help='PostgreSQL database name')
+@click.option('--target-table', default='yellow_taxi_data', help='Target table name')
+def run(pg_user, pg_pass, pg_host, pg_port, pg_db, target_table):
+    # Ingestion logic here
+    pass
 
 # Read a sample of the data
 prefix = 'https://github.com/DataTalksClub/nyc-tlc-data/releases/download/yellow/'
@@ -82,13 +95,13 @@ df['tpep_dropoff_datetime']
 # In[8]:
 
 
-get_ipython().system('uv add sqlalchemy psycopg2-binary')
+
 
 
 # In[11]:
 
 
-from sqlalchemy import create_engine
+
 engine = create_engine('postgresql://root:root@localhost:5432/ny_taxi')
 
 
@@ -137,13 +150,13 @@ df
 # In[25]:
 
 
-get_ipython().system('uv add tqdm')
+
 
 
 # In[26]:
 
 
-from tqdm.auto import tqdm
+
 
 first = True
 
